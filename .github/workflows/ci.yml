@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  references:
+    # The reference files must equal what scripts/gen_references.py builds
+    # from the AGENTS.md on each SDK's main branch.
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned to a commit; the comment names the release.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: skills
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AuthForgeCC/authforge-python
+          path: authforge-python
+          sparse-checkout: AGENTS.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AuthForgeCC/authforge-node
+          path: authforge-node
+          sparse-checkout: AGENTS.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AuthForgeCC/authforge-csharp
+          path: authforge-csharp
+          sparse-checkout: AGENTS.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AuthForgeCC/authforge-cpp
+          path: authforge-cpp
+          sparse-checkout: AGENTS.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AuthForgeCC/authforge-go
+          path: authforge-go
+          sparse-checkout: AGENTS.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          repository: AuthForgeCC/authforge-rust
+          path: authforge-rust
+          sparse-checkout: AGENTS.md
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Reference files match the SDKs' AGENTS.md
+        run: python skills/scripts/gen_references.py --check --sdk-root "$GITHUB_WORKSPACE"

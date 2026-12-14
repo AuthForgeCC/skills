@@ -1,0 +1,15 @@
+{
+  "name": "authforge",
+  "description": "AuthForge's agent skills for Claude Code.",
+  "owner": {
+    "name": "AuthForge",
+    "url": "https://authforge.cc"
+  },
+  "plugins": [
+    {
+      "name": "authforge",
+      "source": "./",
+      "description": "Add AuthForge license key validation to an app with an official AuthForge SDK."
+    }
+  ]
+}
