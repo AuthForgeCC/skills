@@ -77,6 +77,8 @@ The script copies each `AGENTS.md` whole, adds a header naming its source, and l
 
 Check the plugin and marketplace manifests with `claude plugin validate .`. Neither `plugin.json` nor the marketplace entry sets a `version`, so Claude Code installs track this repository's commits; `claude plugin validate` warns about the missing version, which is expected.
 
+`testing/` records how the skill does in a fresh agent session: [the test of 2026-12-15](testing/2026-12-15-skill-test.md) against an Electron app and a Python app, the local stand-in for the AuthForge API it used (`stub-server.mjs`, so no test touches production) and the script that starts the session (`run-session.sh`).
+
 ## Links
 
 - Documentation: [docs.authforge.cc](https://docs.authforge.cc), and [Developing with AI](https://docs.authforge.cc/guides/ai-development) for the integration prompt, the CLI and the AuthForge MCP server.
