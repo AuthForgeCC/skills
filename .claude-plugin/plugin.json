@@ -1,12 +1,19 @@
 {
   "name": "authforge",
+  "displayName": "AuthForge",
   "description": "Add AuthForge license key validation to an app with an official AuthForge SDK: choosing the SDK, credentials, login and validate, offline activation, check-ins and common mistakes.",
   "author": {
     "name": "AuthForge",
+    "email": "support@authforge.cc",
     "url": "https://authforge.cc"
   },
   "homepage": "https://docs.authforge.cc/guides/ai-development",
   "repository": "https://github.com/AuthForgeCC/skills",
   "license": "MIT",
-  "keywords": ["authforge", "licensing", "license-keys", "sdk"]
+  "keywords": ["authforge", "licensing", "license-keys", "sdk"],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://docs.authforge.cc/guides/ai-development",
+  "supportUrl": "https://authforge.cc/about/#contact",
+  "privacyPolicyUrl": "https://authforge.cc/legal/privacy/",
+  "termsOfServiceUrl": "https://authforge.cc/legal/tos/"
 }

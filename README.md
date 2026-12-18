@@ -6,6 +6,20 @@ The skill is the folder [`skills/authforge`](skills/authforge): `SKILL.md` and o
 
 The repository is also a Claude Code plugin and plugin marketplace (`.claude-plugin/`), so Claude Code can install it by name.
 
+## What the plugin runs, sends and fetches
+
+The plugin is one skill: text that Claude reads. It has no MCP server, no hooks, no commands and no agents, runs no program when it is installed or used, and sends nothing anywhere. Claude Code loads only `.claude-plugin/` and `skills/authforge/`.
+
+When Claude uses the skill on your project, the skill tells it to:
+
+- read the reference file for your language from `skills/authforge/references/`;
+- install the official AuthForge SDK with your project's package manager (`pip install authforge-sdk`, `npm install @authforgecc/sdk`, `dotnet add package AuthForge`, `go get github.com/AuthForgeCC/authforge-go/v3`, `cargo add authforge`, or build the C++ library from its GitHub repository), which fetches it from that language's public registry or from GitHub;
+- link to pages on [docs.authforge.cc](https://docs.authforge.cc) when it needs more than the reference file.
+
+Each of these is a step Claude takes in your session, under your Claude Code permission settings. The app Claude writes calls the AuthForge API at `https://auth.authforge.cc` when it runs; the plugin itself never does.
+
+`scripts/` and `testing/` are tools for maintaining this repository (see [Maintaining](#maintaining)). Claude Code does not load them, and the skill never asks Claude to run them.
+
 ## Install
 
 Each tool below reads a skill from a folder named after it (`authforge`) that holds `SKILL.md`. The steps follow each vendor's documentation as read on 2026-12-14; [SOURCES.md](SOURCES.md) has the links.
