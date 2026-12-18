@@ -10,7 +10,7 @@ AuthForge validates license keys for software that runs on the customer's machin
 Work in this order:
 
 1. Find the language and framework, where the app starts, and how it already handles configuration and secrets.
-2. Pick the SDK below and read its reference file in `references/` **before writing code**. The reference file is the SDK's own `AGENTS.md`: exact names, a minimal integration, every parameter and error code, and a "Do NOT" list. When this page and the reference file disagree, the reference file wins; when either disagrees with [docs.authforge.cc](https://docs.authforge.cc), the docs win.
+2. Pick the SDK below and read its reference file in `references/` **before writing code**. The reference file is the SDK's own `AGENTS.md`: exact names, a minimal integration, every parameter and error code, and a "Do NOT" list. When this page and the reference file disagree, the reference file wins. If the project uses an SDK version the reference file does not cover, or needs something neither file covers, tell the user and point them to [docs.authforge.cc](https://docs.authforge.cc) rather than guessing.
 3. Check the SDK version the project already has, if any. Examples written for 2.0.1 or earlier pass a required `heartbeatMode` / `heartbeat_mode` and count on the SDK exiting the process; both are gone from 3.0.0.
 
 ## Choose an SDK
@@ -24,7 +24,8 @@ Work in this order:
 | Go | `go get github.com/AuthForgeCC/authforge-go/v3@vX.Y.Z` (pin a release tag) | Go 1.21+ | [references/go.md](references/go.md) |
 | Rust | `cargo add authforge` | Rust 1.70+ | [references/rust.md](references/rust.md) |
 
-- Use the official SDK. If the project's stack has none, say so and stop; do not write your own client unless the user asks for one, and then follow [Custom integration](https://docs.authforge.cc/guides/custom-integration) and verify every signature.
+- Use the official SDK. If the project's stack has none, say so and stop; do not write your own client. A custom client is outside this skill: if the user wants one anyway, point them to the [Custom integration](https://docs.authforge.cc/guides/custom-integration) guide, and tell them it must verify every signature.
+- Adding the SDK changes the project's dependencies: tell the user which package you are adding, and add it with the project's own package manager and lockfile.
 - The npm package `authforge` is the CLI, not the SDK. The Node.js SDK is `@authforgecc/sdk`.
 - The Node.js SDK uses Node.js built-ins and starts `reg.exe` or `ioreg` to read the machine id, so in Electron run it where Node.js runs (the main process), not in a sandboxed renderer.
 
@@ -106,7 +107,9 @@ Two separate modes, each for one situation. Use them only when the user asks for
 - Pointing the SDK at an `http://` URL: it refuses any host but `127.0.0.1`, `::1` or `localhost`.
 - Baking a machine id into a container image or a cloned VM: every clone then shares one HWID and one seat. Use `hwidOverride` per instance.
 
-## More
+## Links for the user
 
-- Docs: [docs.authforge.cc](https://docs.authforge.cc). The whole site in one file for agents: [llms-full.txt](https://docs.authforge.cc/llms-full.txt); an index: [llms.txt](https://docs.authforge.cc/llms.txt).
+Give these to the user when they want to read further; this skill and its reference files hold what you need to do the work.
+
+- Docs: [docs.authforge.cc](https://docs.authforge.cc).
 - [Quickstart](https://docs.authforge.cc/quickstart), [SDK overview](https://docs.authforge.cc/sdk/overview), [SDK best practices](https://docs.authforge.cc/sdk/best-practices), [Security best practices](https://docs.authforge.cc/best-practices/security), [Offline license files](https://docs.authforge.cc/features/offline-license-files), [Sell offline apps](https://docs.authforge.cc/guides/sell-offline-apps), [What's new in SDK 3.0.0](https://docs.authforge.cc/sdk/whats-new).
