@@ -2,7 +2,7 @@
 
 Each official AuthForge SDK repository keeps an AGENTS.md written for coding
 agents. That file is the one source: this script copies it into
-skills/authforge/references/<language>.md with a short header, and leaves out
+plugin/skills/authforge/references/<language>.md with a short header, and leaves out
 the sections that only matter to the SDK's own maintainers (how the shared
 test vector files are regenerated). Nothing in references/ is edited by hand.
 
@@ -23,7 +23,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.path.join(ROOT, "skills", "authforge", "references")
+OUT_DIR = os.path.join(ROOT, "plugin", "skills", "authforge", "references")
 
 # (output name, language, local folder, GitHub repository)
 SDKS = [

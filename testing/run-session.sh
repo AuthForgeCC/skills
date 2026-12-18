@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs one fresh, headless Claude Code session in a sample app's folder with
-# this repository loaded as a plugin and nothing else from the user's setup:
+# this repository's plugin/ folder loaded as a plugin and nothing else from the user's setup:
 # only project settings (a sample has none), no MCP servers, no installed
 # plugins. File edits in the folder are accepted; any other tool call needs an
 # entry in the allow list, or it is denied, since nobody answers prompts.
@@ -19,7 +19,7 @@ env -u AUTHFORGE_API_KEY AUTHFORGE_APP_SECRET="$SECRET" \
 claude -p "$(cat "$PROMPT")" \
   --setting-sources project \
   --strict-mcp-config \
-  --plugin-dir "$REPO" \
+  --plugin-dir "$REPO/plugin" \
   --permission-mode acceptEdits \
   --permission-prompts none \
   --allowedTools Read Glob Grep Edit Write "WebFetch(domain:docs.authforge.cc)" "Bash(git status*)" "Bash(git diff*)" "Bash(ls *)" "$@" \

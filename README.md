@@ -2,23 +2,9 @@
 
 An [Agent Skill](https://agentskills.io/specification) that teaches a coding agent to add [AuthForge](https://authforge.cc) license key validation to an app with an official AuthForge SDK: choosing the SDK, the app ID, app secret and public key, login and validate, offline activation, online check-ins, and the mistakes generated code often makes.
 
-The skill is the folder [`skills/authforge`](skills/authforge): `SKILL.md` and one reference file per SDK language under `references/`. The reference files are generated from the `AGENTS.md` in each SDK repository; see [Maintaining](#maintaining).
+The skill is the folder [`plugin/skills/authforge`](plugin/skills/authforge): `SKILL.md` and one reference file per SDK language under `references/`. The reference files are generated from the `AGENTS.md` in each SDK repository; see [Maintaining](#maintaining).
 
-The repository is also a Claude Code plugin and plugin marketplace (`.claude-plugin/`), so Claude Code can install it by name.
-
-## What the plugin runs, sends and fetches
-
-The plugin is one skill: text that Claude reads. It has no MCP server, no hooks, no commands and no agents, runs no program when it is installed or used, and sends nothing anywhere. Claude Code loads only `.claude-plugin/` and `skills/authforge/`.
-
-When Claude uses the skill on your project, the skill tells it to:
-
-- read the reference file for your language from `skills/authforge/references/`;
-- install the official AuthForge SDK with your project's package manager (`pip install authforge-sdk`, `npm install @authforgecc/sdk`, `dotnet add package AuthForge`, `go get github.com/AuthForgeCC/authforge-go/v3`, `cargo add authforge`, or build the C++ library from its GitHub repository), which fetches it from that language's public registry or from GitHub;
-- link to pages on [docs.authforge.cc](https://docs.authforge.cc) when it needs more than the reference file.
-
-Each of these is a step Claude takes in your session, under your Claude Code permission settings. The app Claude writes calls the AuthForge API at `https://auth.authforge.cc` when it runs; the plugin itself never does.
-
-`scripts/` and `testing/` are tools for maintaining this repository (see [Maintaining](#maintaining)). Claude Code does not load them, and the skill never asks Claude to run them.
+The folder [`plugin`](plugin) is also a Claude Code plugin, listed by the plugin marketplace in this repository's `.claude-plugin/`, so Claude Code can install it by name. The plugin's [README](plugin/README.md) says what it runs, sends and fetches. `scripts/` and `testing/` sit outside the plugin folder: they maintain the repository, and Claude Code never loads them.
 
 ## Install
 
@@ -41,7 +27,7 @@ claude plugin install authforge --marketplace AuthForgeCC/skills
 
 The skill is then `/authforge:authforge`, and Claude uses it on its own when a task matches its description. A marketplace you add yourself does not update automatically until you turn auto-update on for it in `/plugin`, on the **Marketplaces** tab; until then, `claude plugin update authforge@authforge` fetches the latest version.
 
-Without the plugin, copy the folder `skills/authforge` from this repository to `.claude/skills/authforge/` in your project (commit it and everyone working in the repository gets it) or to `~/.claude/skills/authforge/` for all your projects. The skill is then `/authforge`.
+Without the plugin, copy the folder `plugin/skills/authforge` from this repository to `.claude/skills/authforge/` in your project (commit it and everyone working in the repository gets it) or to `~/.claude/skills/authforge/` for all your projects. The skill is then `/authforge`.
 
 ### GitHub Copilot
 
@@ -75,11 +61,11 @@ This puts the skill in `.devin/skills/authforge/`. Copying the folder into any o
 
 ### Other agents
 
-`gh skill install AuthForgeCC/skills authforge --agent <agent>` installs the skill for the other agents GitHub CLI supports; `gh skill install --help` lists them. An agent with no skill support can read `skills/authforge/SKILL.md` and the reference file for its language as plain context, or use [llms-full.txt](https://docs.authforge.cc/llms-full.txt), which holds the whole documentation site.
+`gh skill install AuthForgeCC/skills authforge --agent <agent>` installs the skill for the other agents GitHub CLI supports; `gh skill install --help` lists them. An agent with no skill support can read `plugin/skills/authforge/SKILL.md` and the reference file for its language as plain context, or use [llms-full.txt](https://docs.authforge.cc/llms-full.txt), which holds the whole documentation site.
 
 ## Maintaining
 
-`skills/authforge/references/*.md` are generated. Do not edit them: change `AGENTS.md` in the SDK repository and run the script. It needs Python 3.9 or later and clones of the six SDK repositories in one folder, by default the folder that holds this repository; each may use its local name (`AuthForge-NodeSDK`) or its GitHub name (`authforge-node`).
+`plugin/skills/authforge/references/*.md` are generated. Do not edit them: change `AGENTS.md` in the SDK repository and run the script. It needs Python 3.9 or later and clones of the six SDK repositories in one folder, by default the folder that holds this repository; each may use its local name (`AuthForge-NodeSDK`) or its GitHub name (`authforge-node`).
 
 ```bash
 python scripts/gen_references.py            # write the reference files
@@ -89,7 +75,7 @@ python scripts/gen_references.py --sdk-root PATH
 
 The script copies each `AGENTS.md` whole, adds a header naming its source, and leaves out the sections that only concern the SDK's maintainers (regenerating the shared test vector files).
 
-Check the plugin and marketplace manifests with `claude plugin validate .`. Neither `plugin.json` nor the marketplace entry sets a `version`, so Claude Code installs track this repository's commits; `claude plugin validate` warns about the missing version, which is expected.
+Check the marketplace with `claude plugin validate .` and the plugin with `claude plugin validate plugin`. Neither `plugin.json` nor the marketplace entry sets a `version`, so Claude Code installs track this repository's commits; `claude plugin validate` warns about the missing version, which is expected.
 
 `testing/` records how the skill does in a fresh agent session: [the test of 2026-12-15](testing/2026-12-15-skill-test.md) against an Electron app and a Python app, the local stand-in for the AuthForge API it used (`stub-server.mjs`, so no test touches production) and the script that starts the session (`run-session.sh`).
 

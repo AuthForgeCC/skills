@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "authforge",
-      "source": "./",
+      "source": "./plugin",
       "description": "Add AuthForge license key validation to an app with an official AuthForge SDK."
     }
   ]

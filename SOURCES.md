@@ -21,7 +21,7 @@ Every install step in [README.md](README.md) and on the docs page [Developing wi
 | `gh skill install <repository> [<skill>]`, `--agent`, `--scope` (`project` or `user`), discovery by `skills/*/SKILL.md` | [gh skill install](https://cli.github.com/manual/gh_skill_install) | 2026-12-14 |
 | In VS Code, `name` must match the folder name (lowercase letters, numbers, hyphens, up to 64 characters) and `description` is up to 1,024 characters | [Agent Skills reference (VS Code)](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) | 2026-12-14 |
 
-Checked locally with GitHub CLI 2.106.0 on 2026-12-14: `gh skill install --from-local <this repository> authforge` finds the skill, and at project scope `--agent github-copilot` and `--agent cursor` install it to `.agents/skills/authforge/`, `--agent claude-code` to `.claude/skills/authforge/` and `--agent devin` to `.devin/skills/authforge/`.
+Checked locally with GitHub CLI 2.106.0 on 2026-12-14: `gh skill install --from-local <this repository> authforge` finds the skill, and at project scope `--agent github-copilot` and `--agent cursor` install it to `.agents/skills/authforge/`, `--agent claude-code` to `.claude/skills/authforge/` and `--agent devin` to `.devin/skills/authforge/`. Checked again with the same version on 2026-12-18, after the skill moved to `plugin/skills/authforge/`: discovery finds it there, as `gh skill install --help` says it does for a `skills/` folder under a prefix.
 
 ## Cursor, now Grok Build
 
